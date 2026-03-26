@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Feedback</title>
+    <script src = "http://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+    <h2>Student Feedback Form</h2>
+
+    <form id="feedbackForm">
+        {% csrf_token %}
+        Name: <input type="text" id="name" name="name"><br>
+        Feedback: <textarea id="message" name="message"></textarea><br>
+        <button type="submit">Submit</button>
+    </form>
+
+    <hr>
+
+    <h3>Submitted Feedback</h3>
+    <div id="feedbackList">
+        {% for f in feedbacks %}
+        <div class="feedback-item {% cycle 'even' 'odd' %}">
+            <strong>{{f.name}}</strong>{{f.message}}
+        </div>
+        {% endfor %}
+    </div>
+
+    <script>
+    $("#feedbackForm").submit(function(e){
+        e.preventDefault();
+        $.post("/submit/", $(this).serialize(), res => {
+            $("#feedbackList").append(`<div><b>${res.name}</b>: ${res.message}</div>`);
+            this.reset();
+        });
+    });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Low CIE Students</title>
+</head>
+<body>
+    <h2>Low CIE Students</h2>
+    <ul>
+        {% for student in students %}
+            <li>Name: {{ student.name }}<br>Subject Code: {{ student.subject_code }} - CIE Marks: {{ student.cie_marks }}</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
